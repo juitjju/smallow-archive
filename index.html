@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>smalloW COFFEE ROASTERS — Bean Card Archive</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -12,7 +11,9 @@
     :root {
       --paper: #f7f6f2;
       --ink: #1e1e1e;
+      --muted: #666666;
       --line: #222222;
+      --border: #d4d2cc;
     }
 
     * { box-sizing: border-box; }
@@ -23,6 +24,132 @@
       color: var(--ink);
       font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(247, 246, 242, 0.95);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid #d9d7d0;
+    }
+
+    .container {
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .topbar-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .search-wrap {
+      padding-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--ink);
+    }
+
+    .month-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: #333333;
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .pill-btn.is-active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .archive-main {
+      padding: 32px 0 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    .month-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+    }
+
+    .month-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    .month-count {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    }
+
+    @media (min-width: 1024px) {
+      .card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
     }
 
     .card-scene {
@@ -58,83 +185,69 @@
       transform: rotateY(180deg);
     }
 
-    .vertical-ko {
-      writing-mode: vertical-rl;
-      text-orientation: upright;
+    .card-face img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
-    .vertical-en-right {
-      writing-mode: vertical-rl;
-    }
-
-    .vertical-en-left {
-      writing-mode: vertical-lr;
-      transform: rotate(180deg);
-    }
-
-    .print-frame {
+    .fallback-box {
       width: 100%;
       height: 100%;
       display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
       background: #ffffff;
     }
 
-    .pill-btn {
-      border: 1px solid #d4d2cc;
-      background: #ffffff;
-      color: #333333;
-      padding: 6px 12px;
-      font-size: 12px;
-      transition: all 0.15s ease;
-      cursor: pointer;
-    }
-
-    .pill-btn.is-active {
-      background: #1e1e1e;
-      color: #ffffff;
-      border-color: #1e1e1e;
-    }
+    .fallback-code { font-size: 11px; letter-spacing: 0.18em; color: #888888; }
+    .fallback-label { font-size: 14px; color: #222222; margin-top: 6px; }
+    .fallback-sub { font-size: 11px; color: #777777; margin-top: 4px; }
   </style>
 </head>
 <body>
-  <header class="sticky top-0 z-30 bg-[#f7f6f2]/95 backdrop-blur border-b border-[#d9d7d0]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <h1 class="text-sm sm:text-base font-medium tracking-[0.14em] uppercase">
-          smallo<span class="font-semibold">W</span> COFFEE ROASTERS
-        </h1>
-        <p class="text-xs text-[#666666]">Bean Card Archive · cards/YYYY-MM/NNN_front.png</p>
+  <header class="topbar">
+    <div class="container">
+      <div class="topbar-head">
+        <div>
+          <h1 class="brand-title">smallo<span style="font-weight:700;">W</span> COFFEE ROASTERS</h1>
+          <p class="brand-sub">Bean Card Archive · cards/YYYY-MM/NNN_front.webp</p>
+        </div>
+        <div class="controls">
+          <button id="flipAllBtn" class="pill-btn" type="button">모두 뒷면 보기</button>
+          <button id="sortBtn" class="pill-btn" type="button">최신순 ↓</button>
+        </div>
       </div>
-      <div class="flex items-center gap-2">
-        <button id="flipAllBtn" class="pill-btn" type="button">모두 뒷면 보기</button>
-        <button id="sortBtn" class="pill-btn" type="button">최신순 ↓</button>
-      </div>
-    </div>
 
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 pb-4 flex flex-col gap-3">
-      <input
-        id="searchInput"
-        type="search"
-        placeholder="원두명, 번호(001), 월(2026-12) 검색..."
-        class="w-full bg-white border border-[#d4d2cc] px-3 py-2 text-sm focus:outline-none focus:border-[#1e1e1e]"
-      />
-      <div id="monthBar" class="flex flex-wrap gap-1.5"></div>
+      <div class="search-wrap">
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          placeholder="번호(001), 월(2026-12) 검색..."
+        />
+        <div id="monthBar" class="month-bar"></div>
+      </div>
     </div>
   </header>
 
-  <main id="archiveRoot" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-12"></main>
+  <main id="archiveRoot" class="container archive-main"></main>
 
   <script>
-    /**
-     * PNG 파일 규칙:
-     *   cards/2026-12/001_front.png
-     *   cards/2026-12/001_back.png
-     *
-     * 아래 BEANS 배열에 월(month)과 번호(code)만 추가하면 됩니다.
-     */
+    function makeMonthBeans(month, count) {
+      return Array.from({ length: count }, (_, i) => {
+        const code = String(i + 1).padStart(3, "0");
+        return { code, month };
+      });
+    }
+
+    // 실제 올린 월과 개수에 맞게 숫자만 수정하세요.
     const BEANS = [
-      { code: "001", month: "2026-12", titleKo: "콜롬비아 리오 네그로", titleEn: "Colombia Finca Rio Negro" },
-      { code: "002", month: "2026-12", titleKo: "에티오피아 구지", titleEn: "Ethiopia Guji Hambela" }
+      ...makeMonthBeans("2026-12", 20)
     ];
 
     const state = {
@@ -151,8 +264,8 @@
       return {
         id: `${month}-${code}`,
         code,
-        frontSrc: encodeURI(`./cards/${month}/${code}_front.png`),
-        backSrc: encodeURI(`./cards/${month}/${code}_back.png`)
+        frontSrc: encodeURI(`./cards/${month}/${code}_front.webp`),
+        backSrc: encodeURI(`./cards/${month}/${code}_back.webp`)
       };
     }
 
@@ -161,16 +274,18 @@
       return `${y}년 ${Number(m)}월`;
     }
 
-    function renderFallback(label, code) {
-      return `
-        <div class="print-frame items-center justify-center p-4 text-center">
-          <div>
-            <p class="text-xs tracking-[0.18em] text-[#888888]">#${code}</p>
-            <p class="text-sm text-[#222222] mt-1">${label}</p>
-            <p class="text-[11px] text-[#777777] mt-1">PNG 미등록</p>
-          </div>
-        </div>
+    function handleImgError(img, label, code) {
+      if (img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = "1";
+      img.style.display = "none";
+      const box = document.createElement("div");
+      box.className = "fallback-box";
+      box.innerHTML = `
+        <span class="fallback-code">#${code}</span>
+        <span class="fallback-label">${label}</span>
+        <span class="fallback-sub">WEBP 없음</span>
       `;
+      img.parentElement.appendChild(box);
     }
 
     function renderCard(bean) {
@@ -183,25 +298,23 @@
           data-id="${meta.id}"
           role="button"
           tabindex="0"
-          aria-label="${bean.titleKo || meta.code} 카드 뒤집기"
+          aria-label="${meta.code} 카드 뒤집기"
         >
           <div class="card-inner">
             <div class="card-face">
               <img
                 src="${meta.frontSrc}"
-                alt="${bean.titleKo || meta.code} 앞면"
+                alt="${meta.code} 앞면"
                 loading="lazy"
-                class="w-full h-full object-cover"
-                onerror="this.remove(); this.parentElement.insertAdjacentHTML('afterbegin', decodeURIComponent('${encodeURIComponent(renderFallback("앞면", meta.code))}'));"
+                onerror="handleImgError(this, '앞면', '${meta.code}')"
               />
             </div>
             <div class="card-face card-face-back">
               <img
                 src="${meta.backSrc}"
-                alt="${bean.titleEn || meta.code} 뒷면"
+                alt="${meta.code} 뒷면"
                 loading="lazy"
-                class="w-full h-full object-cover"
-                onerror="this.remove(); this.parentElement.insertAdjacentHTML('afterbegin', decodeURIComponent('${encodeURIComponent(renderFallback("뒷면", meta.code))}'));"
+                onerror="handleImgError(this, '뒷면', '${meta.code}')"
               />
             </div>
           </div>
@@ -216,11 +329,7 @@
         .filter((b) => {
           if (state.selectedMonth !== "ALL" && b.month !== state.selectedMonth) return false;
           if (!q) return true;
-          return [b._meta.code, b.month, b.titleKo, b.titleEn]
-            .filter(Boolean)
-            .join(" ")
-            .toLowerCase()
-            .includes(q);
+          return `${b.month}-${b._meta.code}`.toLowerCase().includes(q);
         })
         .sort((a, b) => {
           const keyA = `${a.month}-${a._meta.code}`;
@@ -253,7 +362,7 @@
       const filtered = getFilteredBeans();
 
       if (!filtered.length) {
-        root.innerHTML = `<p class="text-sm text-[#666666] py-12 text-center">조건에 맞는 원두 카드가 없습니다.</p>`;
+        root.innerHTML = `<p style="font-size:14px;color:#666666;padding:48px 0;text-align:center;">조건에 맞는 원두 카드가 없습니다.</p>`;
         return;
       }
 
@@ -265,11 +374,11 @@
 
       root.innerHTML = [...groups.entries()].map(([month, items]) => `
         <section>
-          <div class="flex items-baseline justify-between border-b border-[#222222] pb-2 mb-5">
-            <h2 class="text-base sm:text-lg font-medium">${formatMonthLabel(month)}</h2>
-            <span class="text-xs text-[#666666]">${items.length}종</span>
+          <div class="month-head">
+            <h2 class="month-title">${formatMonthLabel(month)}</h2>
+            <span class="month-count">${items.length}종</span>
           </div>
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div class="card-grid">
             ${items.map(renderCard).join("")}
           </div>
         </section>
