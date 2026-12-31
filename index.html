@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>smalloW COFFEE ROASTERS — Bean Card Archive</title>
+  <title>smallow COFFEE ROASTERS — Bean Card Archive</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,11 +12,11 @@
     :root {
       --paper: #f7f6f2;
       --ink: #1e1e1e;
+      --muted: #666666;
       --line: #222222;
+      --border: #d4d2cc;
     }
-
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
       background: var(--paper);
@@ -24,14 +24,90 @@
       font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
-
-    .card-scene {
-      aspect-ratio: 3 / 4;
-      perspective: 1400px;
-      cursor: pointer;
-      outline: none;
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(247, 246, 242, 0.95);
+      border-bottom: 1px solid #d9d7d0;
     }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+    .topbar-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 0;
+    }
+    .brand-title { margin: 0; font-size: 15px; font-weight: 500; letter-spacing: 0.14em; }
+    .brand-sub { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .controls { display: flex; gap: 8px; }
+    .search-wrap { padding-bottom: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .search-input {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      font-size: 14px;
+    }
+    .month-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: #333333;
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .pill-btn.is-active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+    .archive-main { padding: 32px 0 64px; display: flex; flex-direction: column; gap: 48px; }
+    .month-head {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+    }
+    .month-title { margin: 0; font-size: 18px; font-weight: 500; }
+    .month-count { font-size: 12px; color: var(--muted); }
+    .card-grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 18px; }
+    @media (min-width: 640px) { .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }
+    .card-scene { aspect-ratio: 3 / 2; perspective: 1400px; cursor: pointer; }
+    .card-scene {
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
 
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* 뒷면이 보일 때 터치하면 살짝 뜨며 부드럽게 한 바퀴(180° -> 540°) 감속 회전 */
+.card-scene.is-flipped.is-spinning .card-inner {
+  animation: smoothBackGlide 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes smoothBackGlide {
+  0% {
+    transform: rotateY(180deg) rotateX(0deg) translate3d(0, 0, 0) scale(1);
+  }
+  28% {
+    transform: rotateY(270deg) rotateX(6deg) translate3d(0, -8px, 24px) scale(1.025);
+  }
+  72% {
+    transform: rotateY(485deg) rotateX(-3deg) translate3d(0, -3px, 10px) scale(1.01);
+  }
+  100% {
+    transform: rotateY(540deg) rotateX(0deg) translate3d(0, 0, 0) scale(1);
+  }
+}
     .card-inner {
       position: relative;
       width: 100%;
@@ -39,11 +115,7 @@
       transform-style: preserve-3d;
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
-    .card-scene.is-flipped .card-inner {
-      transform: rotateY(180deg);
-    }
-
+    .card-scene.is-flipped .card-inner { transform: rotateY(180deg); }
     .card-face {
       position: absolute;
       inset: 0;
@@ -53,11 +125,6 @@
       border: 1px solid var(--line);
       overflow: hidden;
     }
-
-    .card-face-back {
-      transform: rotateY(180deg);
-    }
-
     .vertical-ko {
       writing-mode: vertical-rl;
       text-orientation: upright;
@@ -79,15 +146,220 @@
       background: #ffffff;
     }
 
-    .pill-btn {
-      border: 1px solid #d4d2cc;
-      background: #ffffff;
-      color: #333333;
-      padding: 6px 12px;
-      font-size: 12px;
-      transition: all 0.15s ease;
-      cursor: pointer;
+    .card-face-back { transform: rotateY(180deg); }
+    .card-face img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .card-meta { display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; color: var(--muted); }
+    .zoom-btn { border: none; background: transparent; color: var(--ink); font-size: 11px; text-decoration: underline; cursor: pointer; }
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 15, 15, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal.is-open { display: flex; }
+    .modal-box { background: #ffffff; border: 1px solid var(--line); max-width: 960px; width: 100%; padding: 16px; }
+    .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 13px; }
+    .modal-img-wrap { width: 100%; aspect-ratio: 3 / 2; background: #f7f6f2; display: flex; align-items: center; justify-content: center; }
+    .modal-img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="topbar-head">
+        <div>
+          <h1 class="brand-title">smallow COFFEE ROASTERS</h1>
+          <p class="brand-sub">Bean Card Archive</p>
+        </div>
+        <div class="controls">
+          <button id="flipAllBtn" class="pill-btn" type="button">모두 뒷면 보기</button>
+          <button id="sortBtn" class="pill-btn" type="button">최신순 ↓</button>
+        </div>
+      </div>
+      <div class="search-wrap">
+        <input id="searchInput" class="search-input" type="search" placeholder="번호(001), 월(2026-12) 검색..." />
+        <div id="monthBar" class="month-bar"></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="archiveRoot" class="container archive-main"></main>
+
+  <div id="zoomModal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-top">
+        <strong id="modalTitle">카드 미리보기</strong>
+        <div style="display:flex;gap:8px;">
+          <button id="modalToggleSideBtn" class="pill-btn" type="button">뒷면 보기</button>
+          <button id="modalCloseBtn" class="pill-btn" type="button">닫기</button>
+        </div>
+      </div>
+      <div class="modal-img-wrap"><img id="modalImg" src="" alt="확대 카드" /></div>
+    </div>
+  </div>
+
+  <script>
+    const state = { beans: [], selectedMonth: "ALL", sortDesc: true, flipAllBack: false, flippedIds: new Set(), query: "", modalBean: null, modalSide: "front" };
+
+    function buildCardPaths(bean) {
+      const code = String(bean.code).padStart(3, "0");
+      const month = bean.month;
+      return {
+        id: `${month}-${code}`,
+        code,
+        frontSrc: encodeURI(`./cards/${month}/${code}_front.webp`),
+        backSrc: encodeURI(`./cards/${month}/${code}_back.webp`)
+      };
     }
 
-    .pill-btn.is-active {
-      background
+    function formatMonthLabel(ym) {
+      const [y, m] = ym.split("-");
+      return `${y}년 ${Number(m)}월`;
+    }
+
+    function renderCard(bean) {
+      const meta = buildCardPaths(bean);
+      const isFlipped = state.flipAllBack ? !state.flippedIds.has(meta.id) : state.flippedIds.has(meta.id);
+      return `
+        <div>
+          <article class="card-scene ${isFlipped ? "is-flipped" : ""}" data-id="${meta.id}" tabindex="0">
+            <div class="card-inner">
+              <div class="card-face"><img src="${meta.frontSrc}" alt="${meta.code} 앞면" loading="lazy" /></div>
+              <div class="card-face card-face-back"><img src="${meta.backSrc}" alt="${meta.code} 뒷면" loading="lazy" /></div>
+            </div>
+          </article>
+          <div class="card-meta">
+            <span>${bean.month} · #${meta.code}</span>
+            <button type="button" class="zoom-btn" data-zoom-id="${meta.id}">크게 보기</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function getFilteredBeans() {
+      const q = state.query.trim().toLowerCase();
+      return state.beans
+        .map((b) => ({ ...b, _meta: buildCardPaths(b) }))
+        .filter((b) => (state.selectedMonth === "ALL" || b.month === state.selectedMonth) && (!q || `${b.month}-${b._meta.code}`.toLowerCase().includes(q)))
+        .sort((a, b) => state.sortDesc ? `${b.month}-${b._meta.code}`.localeCompare(`${a.month}-${a._meta.code}`) : `${a.month}-${a._meta.code}`.localeCompare(`${b.month}-${b._meta.code}`));
+    }
+
+    function renderMonthBar() {
+      const months = [...new Set(state.beans.map((b) => b.month))].sort((a, b) => state.sortDesc ? b.localeCompare(a) : a.localeCompare(b));
+      const bar = document.getElementById("monthBar");
+      bar.innerHTML = `<button type="button" data-month="ALL" class="pill-btn ${state.selectedMonth === "ALL" ? "is-active" : ""}">전체</button>` +
+        months.map((m) => `<button type="button" data-month="${m}" class="pill-btn ${state.selectedMonth === m ? "is-active" : ""}">${formatMonthLabel(m)}</button>`).join("");
+      bar.querySelectorAll("button").forEach((btn) => btn.addEventListener("click", () => { state.selectedMonth = btn.dataset.month; render(); }));
+    }
+
+    function openModal(bean, side = "front") {
+      state.modalBean = bean;
+      state.modalSide = side;
+      const meta = buildCardPaths(bean);
+      const isBack = side === "back";
+      document.getElementById("modalTitle").textContent = `${bean.month} · #${meta.code} (${isBack ? "뒷면" : "앞면"})`;
+      document.getElementById("modalToggleSideBtn").textContent = isBack ? "앞면 보기" : "뒷면 보기";
+      document.getElementById("modalImg").src = isBack ? meta.backSrc : meta.frontSrc;
+      document.getElementById("zoomModal").classList.add("is-open");
+    }
+
+    function renderArchive() {
+      const root = document.getElementById("archiveRoot");
+      const filtered = getFilteredBeans();
+      if (!filtered.length) {
+        root.innerHTML = `<p style="text-align:center;color:#666;padding:48px 0;">cards-index.json을 불러오지 못했거나 카드가 없습니다.</p>`;
+        return;
+      }
+      const groups = new Map();
+      for (const b of filtered) {
+        if (!groups.has(b.month)) groups.set(b.month, []);
+        groups.get(b.month).push(b);
+      }
+      root.innerHTML = [...groups.entries()].map(([month, items]) => `
+        <section>
+          <div class="month-head"><h2 class="month-title">${formatMonthLabel(month)}</h2><span class="month-count">${items.length}종</span></div>
+          <div class="card-grid">${items.map(renderCard).join("")}</div>
+        </section>
+      `).join("");
+
+      root.querySelectorAll(".card-scene").forEach((el) => el.addEventListener("click", () => {
+        const id = el.dataset.id;
+        state.flippedIds.has(id) ? state.flippedIds.delete(id) : state.flippedIds.add(id);
+        renderArchive();
+      }));
+      root.querySelectorAll("[data-zoom-id]").forEach((btn) => btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const target = state.beans.find((b) => buildCardPaths(b).id === btn.dataset.zoomId);
+        if (target) openModal(target, "front");
+      }));
+    }
+
+    const spinTimers = new Map();
+
+function attachCardInteractions(root) {
+  root.querySelectorAll(".card-scene").forEach((el) => {
+    const handleTap = () => {
+      const id = el.dataset.id;
+      const isFlipped = el.classList.contains("is-flipped");
+
+      // 뒷면에서 한 번 터치: 번쩍임 없이 스무스하게 한 바퀴 글라이드
+      if (isFlipped && el.dataset.spinReady !== "done") {
+        el.dataset.spinReady = "done";
+        el.classList.remove("is-spinning");
+        void el.offsetWidth;
+        el.classList.add("is-spinning");
+
+        clearTimeout(spinTimers.get(id));
+        const timer = setTimeout(() => {
+          el.classList.remove("is-spinning");
+        }, 1160);
+        spinTimers.set(id, timer);
+        return;
+      }
+
+      // 다음 터치(또는 앞면 상태): 상태 초기화 후 앞/뒷면 전환
+      delete el.dataset.spinReady;
+      el.classList.remove("is-spinning");
+      if (state.flippedIds.has(id)) state.flippedIds.delete(id);
+      else state.flippedIds.add(id);
+      renderArchive();
+    };
+
+    el.addEventListener("click", handleTap);
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        handleTap();
+      }
+    });
+  });
+}
+    function render() {
+      document.getElementById("flipAllBtn").textContent = state.flipAllBack ? "모두 앞면 보기" : "모두 뒷면 보기";
+      document.getElementById("sortBtn").textContent = state.sortDesc ? "최신순 ↓" : "오래된순 ↑";
+      renderMonthBar();
+      renderArchive();
+    }
+
+    async function init() {
+      try {
+        const res = await fetch("./cards-index.json", { cache: "no-store" });
+        if (res.ok) state.beans = await res.json();
+      } catch (_) {}
+      render();
+    }
+
+    document.getElementById("searchInput").addEventListener("input", (e) => { state.query = e.target.value; renderArchive(); });
+    document.getElementById("flipAllBtn").addEventListener("click", () => { state.flipAllBack = !state.flipAllBack; state.flippedIds.clear(); render(); });
+    document.getElementById("sortBtn").addEventListener("click", () => { state.sortDesc = !state.sortDesc; render(); });
+    document.getElementById("modalToggleSideBtn").addEventListener("click", () => { if (state.modalBean) openModal(state.modalBean, state.modalSide === "front" ? "back" : "front"); });
+    document.getElementById("modalCloseBtn").addEventListener("click", () => document.getElementById("zoomModal").classList.remove("is-open"));
+    document.getElementById("zoomModal").addEventListener("click", (e) => { if (e.target.id === "zoomModal") e.currentTarget.classList.remove("is-open"); });
+    init();
+  </script>
+</body>
+</html>
