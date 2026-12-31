@@ -1,0 +1,45 @@
+name: Build cards index
+on:
+  push:
+    paths:
+      - "cards/**"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan cards folder
+        run: |
+          python3 - <<'EOF'
+          import json
+          import re
+          from pathlib import Path
+
+          cards = []
+          root = Path("cards")
+          if root.exists():
+              for month_dir in sorted(root.iterdir()):
+                  if not month_dir.is_dir() or not re.match(r"^\d{4}-\d{2}$", month_dir.name):
+                      continue
+                  codes = sorted({
+                      m.group(1)
+                      for f in month_dir.iterdir()
+                      if f.is_file() and (m := re.match(r"^(\d+)_front\.webp$", f.name, re.I))
+                  })
+                  for code in codes:
+                      cards.append({"month": month_dir.name, "code": code})
+
+          Path("cards-index.json").write_text(
+              json.dumps(cards, ensure_ascii=False), encoding="utf-8"
+          )
+          EOF
+      - name: Commit updated index
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add cards-index.json
+          git diff --staged --quiet || git commit -m "chore: update cards-index.json"
+          git push
