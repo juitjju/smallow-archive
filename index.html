@@ -15,32 +15,21 @@
       --line: #222222;
       --border: #d4d2cc;
     }
-
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
       background: var(--paper);
       color: var(--ink);
       font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
-      -webkit-font-smoothing: antialiased;
     }
-
     .topbar {
       position: sticky;
       top: 0;
       z-index: 30;
       background: rgba(247, 246, 242, 0.95);
-      backdrop-filter: blur(6px);
       border-bottom: 1px solid #d9d7d0;
     }
-
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
     .topbar-head {
       display: flex;
       flex-wrap: wrap;
@@ -49,54 +38,18 @@
       gap: 12px;
       padding: 16px 0;
     }
-
-    .brand-title {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-
-    .brand-sub {
-      margin: 2px 0 0;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .search-wrap {
-      padding-bottom: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
+    .brand-title { margin: 0; font-size: 15px; font-weight: 500; letter-spacing: 0.14em; }
+    .brand-sub { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .controls { display: flex; gap: 8px; }
+    .search-wrap { padding-bottom: 16px; display: flex; flex-direction: column; gap: 10px; }
     .search-input {
       width: 100%;
       background: #ffffff;
       border: 1px solid var(--border);
       padding: 9px 12px;
       font-size: 14px;
-      color: var(--ink);
     }
-
-    .search-input:focus {
-      outline: none;
-      border-color: var(--ink);
-    }
-
-    .month-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
+    .month-bar { display: flex; flex-wrap: wrap; gap: 6px; }
     .pill-btn {
       border: 1px solid var(--border);
       background: #ffffff;
@@ -105,61 +58,21 @@
       font-size: 12px;
       cursor: pointer;
     }
-
-    .pill-btn.is-active {
-      background: var(--ink);
-      color: #ffffff;
-      border-color: var(--ink);
-    }
-
-    .archive-main {
-      padding: 32px 0 64px;
-      display: flex;
-      flex-direction: column;
-      gap: 48px;
-    }
-
+    .pill-btn.is-active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+    .archive-main { padding: 32px 0 64px; display: flex; flex-direction: column; gap: 48px; }
     .month-head {
       display: flex;
-      align-items: baseline;
       justify-content: space-between;
       border-bottom: 1px solid var(--line);
       padding-bottom: 8px;
       margin-bottom: 20px;
     }
-
-    .month-title {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 500;
-    }
-
-    .month-count {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(1, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    @media (min-width: 640px) {
-      .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-    }
-
-    @media (min-width: 1024px) {
-      .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-    }
-
-    .card-scene {
-      aspect-ratio: 3 / 2;
-      perspective: 1400px;
-      cursor: pointer;
-      outline: none;
-    }
-
+    .month-title { margin: 0; font-size: 18px; font-weight: 500; }
+    .month-count { font-size: 12px; color: var(--muted); }
+    .card-grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 18px; }
+    @media (min-width: 640px) { .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }
+    .card-scene { aspect-ratio: 3 / 2; perspective: 1400px; cursor: pointer; }
     .card-inner {
       position: relative;
       width: 100%;
@@ -167,68 +80,19 @@
       transform-style: preserve-3d;
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
-    .card-scene.is-flipped .card-inner {
-      transform: rotateY(180deg);
-    }
-
+    .card-scene.is-flipped .card-inner { transform: rotateY(180deg); }
     .card-face {
       position: absolute;
       inset: 0;
       backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
       background: #ffffff;
       border: 1px solid var(--line);
       overflow: hidden;
     }
-
-    .card-face-back {
-      transform: rotateY(180deg);
-    }
-
-    .card-face img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      background: #ffffff;
-      display: block;
-    }
-
-    .card-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 8px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .zoom-btn {
-      border: none;
-      background: transparent;
-      color: var(--ink);
-      font-size: 11px;
-      text-decoration: underline;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .fallback-box {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      text-align: center;
-      background: #ffffff;
-    }
-
-    .fallback-code { font-size: 11px; letter-spacing: 0.18em; color: #888888; }
-    .fallback-label { font-size: 14px; color: #222222; margin-top: 6px; }
-    .fallback-sub { font-size: 11px; color: #777777; margin-top: 4px; }
-
+    .card-face-back { transform: rotateY(180deg); }
+    .card-face img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .card-meta { display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; color: var(--muted); }
+    .zoom-btn { border: none; background: transparent; color: var(--ink); font-size: 11px; text-decoration: underline; cursor: pointer; }
     .modal {
       position: fixed;
       inset: 0;
@@ -239,41 +103,11 @@
       justify-content: center;
       padding: 20px;
     }
-
     .modal.is-open { display: flex; }
-
-    .modal-box {
-      background: #ffffff;
-      border: 1px solid var(--line);
-      max-width: 960px;
-      width: 100%;
-      padding: 16px;
-    }
-
-    .modal-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
-      font-size: 13px;
-    }
-
-    .modal-img-wrap {
-      width: 100%;
-      aspect-ratio: 3 / 2;
-      background: #f7f6f2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .modal-img-wrap img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
+    .modal-box { background: #ffffff; border: 1px solid var(--line); max-width: 960px; width: 100%; padding: 16px; }
+    .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 13px; }
+    .modal-img-wrap { width: 100%; aspect-ratio: 3 / 2; background: #f7f6f2; display: flex; align-items: center; justify-content: center; }
+    .modal-img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
   </style>
 </head>
 <body>
@@ -289,14 +123,8 @@
           <button id="sortBtn" class="pill-btn" type="button">최신순 ↓</button>
         </div>
       </div>
-
       <div class="search-wrap">
-        <input
-          id="searchInput"
-          class="search-input"
-          type="search"
-          placeholder="번호(001), 월(2026-12) 검색..."
-        />
+        <input id="searchInput" class="search-input" type="search" placeholder="번호(001), 월(2026-12) 검색..." />
         <div id="monthBar" class="month-bar"></div>
       </div>
     </div>
@@ -304,7 +132,7 @@
 
   <main id="archiveRoot" class="container archive-main"></main>
 
-  <div id="zoomModal" class="modal" role="dialog" aria-modal="true" aria-label="카드 확대 보기">
+  <div id="zoomModal" class="modal" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-top">
         <strong id="modalTitle">카드 미리보기</strong>
@@ -313,23 +141,12 @@
           <button id="modalCloseBtn" class="pill-btn" type="button">닫기</button>
         </div>
       </div>
-      <div class="modal-img-wrap">
-        <img id="modalImg" src="" alt="확대 카드" />
-      </div>
+      <div class="modal-img-wrap"><img id="modalImg" src="" alt="확대 카드" /></div>
     </div>
   </div>
 
   <script>
-    const state = {
-      beans: [],
-      selectedMonth: "ALL",
-      sortDesc: true,
-      flipAllBack: false,
-      flippedIds: new Set(),
-      query: "",
-      modalBean: null,
-      modalSide: "front"
-    };
+    const state = { beans: [], selectedMonth: "ALL", sortDesc: true, flipAllBack: false, flippedIds: new Set(), query: "", modalBean: null, modalSide: "front" };
 
     function buildCardPaths(bean) {
       const code = String(bean.code).padStart(3, "0");
@@ -347,50 +164,15 @@
       return `${y}년 ${Number(m)}월`;
     }
 
-    function handleImgError(img, label, code) {
-      if (img.dataset.fallbackApplied) return;
-      img.dataset.fallbackApplied = "1";
-      img.style.display = "none";
-      const box = document.createElement("div");
-      box.className = "fallback-box";
-      box.innerHTML = `
-        <span class="fallback-code">#${code}</span>
-        <span class="fallback-label">${label}</span>
-        <span class="fallback-sub">WEBP 없음</span>
-      `;
-      img.parentElement.appendChild(box);
-    }
-
     function renderCard(bean) {
       const meta = buildCardPaths(bean);
       const isFlipped = state.flipAllBack ? !state.flippedIds.has(meta.id) : state.flippedIds.has(meta.id);
-
       return `
         <div>
-          <article
-            class="card-scene ${isFlipped ? "is-flipped" : ""}"
-            data-id="${meta.id}"
-            role="button"
-            tabindex="0"
-            aria-label="${meta.code} 카드 뒤집기"
-          >
+          <article class="card-scene ${isFlipped ? "is-flipped" : ""}" data-id="${meta.id}" tabindex="0">
             <div class="card-inner">
-              <div class="card-face">
-                <img
-                  src="${meta.frontSrc}"
-                  alt="${meta.code} 앞면"
-                  loading="lazy"
-                  onerror="handleImgError(this, '앞면', '${meta.code}')"
-                />
-              </div>
-              <div class="card-face card-face-back">
-                <img
-                  src="${meta.backSrc}"
-                  alt="${meta.code} 뒷면"
-                  loading="lazy"
-                  onerror="handleImgError(this, '뒷면', '${meta.code}')"
-                />
-              </div>
+              <div class="card-face"><img src="${meta.frontSrc}" alt="${meta.code} 앞면" loading="lazy" /></div>
+              <div class="card-face card-face-back"><img src="${meta.backSrc}" alt="${meta.code} 뒷면" loading="lazy" /></div>
             </div>
           </article>
           <div class="card-meta">
@@ -405,106 +187,58 @@
       const q = state.query.trim().toLowerCase();
       return state.beans
         .map((b) => ({ ...b, _meta: buildCardPaths(b) }))
-        .filter((b) => {
-          if (state.selectedMonth !== "ALL" && b.month !== state.selectedMonth) return false;
-          if (!q) return true;
-          return `${b.month}-${b._meta.code}`.toLowerCase().includes(q);
-        })
-        .sort((a, b) => {
-          const keyA = `${a.month}-${a._meta.code}`;
-          const keyB = `${b.month}-${b._meta.code}`;
-          return state.sortDesc ? keyB.localeCompare(keyA) : keyA.localeCompare(keyB);
-        });
+        .filter((b) => (state.selectedMonth === "ALL" || b.month === state.selectedMonth) && (!q || `${b.month}-${b._meta.code}`.toLowerCase().includes(q)))
+        .sort((a, b) => state.sortDesc ? `${b.month}-${b._meta.code}`.localeCompare(`${a.month}-${a._meta.code}`) : `${a.month}-${a._meta.code}`.localeCompare(`${b.month}-${b._meta.code}`));
     }
 
     function renderMonthBar() {
-      const months = [...new Set(state.beans.map((b) => b.month))].sort((a, b) =>
-        state.sortDesc ? b.localeCompare(a) : a.localeCompare(b)
-      );
+      const months = [...new Set(state.beans.map((b) => b.month))].sort((a, b) => state.sortDesc ? b.localeCompare(a) : a.localeCompare(b));
       const bar = document.getElementById("monthBar");
-      const allBtn = `<button type="button" data-month="ALL" class="pill-btn ${state.selectedMonth === "ALL" ? "is-active" : ""}">전체</button>`;
-      const monthBtns = months.map((m) =>
-        `<button type="button" data-month="${m}" class="pill-btn ${state.selectedMonth === m ? "is-active" : ""}">${formatMonthLabel(m)}</button>`
-      ).join("");
-      bar.innerHTML = allBtn + monthBtns;
-
-      bar.querySelectorAll("button").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.selectedMonth = btn.dataset.month;
-          render();
-        });
-      });
+      bar.innerHTML = `<button type="button" data-month="ALL" class="pill-btn ${state.selectedMonth === "ALL" ? "is-active" : ""}">전체</button>` +
+        months.map((m) => `<button type="button" data-month="${m}" class="pill-btn ${state.selectedMonth === m ? "is-active" : ""}">${formatMonthLabel(m)}</button>`).join("");
+      bar.querySelectorAll("button").forEach((btn) => btn.addEventListener("click", () => { state.selectedMonth = btn.dataset.month; render(); }));
     }
 
     function openModal(bean, side = "front") {
       state.modalBean = bean;
       state.modalSide = side;
-      syncModal();
-      document.getElementById("zoomModal").classList.add("is-open");
-    }
-
-    function syncModal() {
-      if (!state.modalBean) return;
-      const meta = buildCardPaths(state.modalBean);
-      const isBack = state.modalSide === "back";
-      document.getElementById("modalTitle").textContent = `${state.modalBean.month} · #${meta.code} (${isBack ? "뒷면" : "앞면"})`;
+      const meta = buildCardPaths(bean);
+      const isBack = side === "back";
+      document.getElementById("modalTitle").textContent = `${bean.month} · #${meta.code} (${isBack ? "뒷면" : "앞면"})`;
       document.getElementById("modalToggleSideBtn").textContent = isBack ? "앞면 보기" : "뒷면 보기";
       document.getElementById("modalImg").src = isBack ? meta.backSrc : meta.frontSrc;
+      document.getElementById("zoomModal").classList.add("is-open");
     }
 
     function renderArchive() {
       const root = document.getElementById("archiveRoot");
       const filtered = getFilteredBeans();
-
       if (!filtered.length) {
-        root.innerHTML = `<p style="font-size:14px;color:#666666;padding:48px 0;text-align:center;">표시할 원두 카드가 없습니다. (cards-index.json 생성 대기 중일 수 있습니다.)</p>`;
+        root.innerHTML = `<p style="text-align:center;color:#666;padding:48px 0;">cards-index.json을 불러오지 못했거나 카드가 없습니다.</p>`;
         return;
       }
-
       const groups = new Map();
-      for (const bean of filtered) {
-        if (!groups.has(bean.month)) groups.set(bean.month, []);
-        groups.get(bean.month).push(bean);
+      for (const b of filtered) {
+        if (!groups.has(b.month)) groups.set(b.month, []);
+        groups.get(b.month).push(b);
       }
-
       root.innerHTML = [...groups.entries()].map(([month, items]) => `
         <section>
-          <div class="month-head">
-            <h2 class="month-title">${formatMonthLabel(month)}</h2>
-            <span class="month-count">${items.length}종</span>
-          </div>
-          <div class="card-grid">
-            ${items.map(renderCard).join("")}
-          </div>
+          <div class="month-head"><h2 class="month-title">${formatMonthLabel(month)}</h2><span class="month-count">${items.length}종</span></div>
+          <div class="card-grid">${items.map(renderCard).join("")}</div>
         </section>
       `).join("");
 
-      root.querySelectorAll(".card-scene").forEach((el) => {
-        const toggle = () => {
-          const id = el.dataset.id;
-          if (state.flippedIds.has(id)) state.flippedIds.delete(id);
-          else state.flippedIds.add(id);
-          renderArchive();
-        };
-        el.addEventListener("click", toggle);
-        el.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            toggle();
-          }
-        });
-      });
-
-      root.querySelectorAll("[data-zoom-id]").forEach((btn) => {
-        btn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          const id = btn.dataset.zoomId;
-          const target = state.beans.find((b) => buildCardPaths(b).id === id);
-          if (!target) return;
-          const isFlipped = state.flipAllBack ? !state.flippedIds.has(id) : state.flippedIds.has(id);
-          openModal(target, isFlipped ? "back" : "front");
-        });
-      });
+      root.querySelectorAll(".card-scene").forEach((el) => el.addEventListener("click", () => {
+        const id = el.dataset.id;
+        state.flippedIds.has(id) ? state.flippedIds.delete(id) : state.flippedIds.add(id);
+        renderArchive();
+      }));
+      root.querySelectorAll("[data-zoom-id]").forEach((btn) => btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const target = state.beans.find((b) => buildCardPaths(b).id === btn.dataset.zoomId);
+        if (target) openModal(target, "front");
+      }));
     }
 
     function render() {
@@ -517,45 +251,17 @@
     async function init() {
       try {
         const res = await fetch("./cards-index.json", { cache: "no-store" });
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data)) state.beans = data;
-        }
+        if (res.ok) state.beans = await res.json();
       } catch (_) {}
       render();
     }
 
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      state.query = e.target.value;
-      renderArchive();
-    });
-
-    document.getElementById("flipAllBtn").addEventListener("click", () => {
-      state.flipAllBack = !state.flipAllBack;
-      state.flippedIds.clear();
-      render();
-    });
-
-    document.getElementById("sortBtn").addEventListener("click", () => {
-      state.sortDesc = !state.sortDesc;
-      render();
-    });
-
-    document.getElementById("modalToggleSideBtn").addEventListener("click", () => {
-      state.modalSide = state.modalSide === "front" ? "back" : "front";
-      syncModal();
-    });
-
-    document.getElementById("modalCloseBtn").addEventListener("click", () => {
-      document.getElementById("zoomModal").classList.remove("is-open");
-    });
-
-    document.getElementById("zoomModal").addEventListener("click", (e) => {
-      if (e.target.id === "zoomModal") {
-        e.currentTarget.classList.remove("is-open");
-      }
-    });
-
+    document.getElementById("searchInput").addEventListener("input", (e) => { state.query = e.target.value; renderArchive(); });
+    document.getElementById("flipAllBtn").addEventListener("click", () => { state.flipAllBack = !state.flipAllBack; state.flippedIds.clear(); render(); });
+    document.getElementById("sortBtn").addEventListener("click", () => { state.sortDesc = !state.sortDesc; render(); });
+    document.getElementById("modalToggleSideBtn").addEventListener("click", () => { if (state.modalBean) openModal(state.modalBean, state.modalSide === "front" ? "back" : "front"); });
+    document.getElementById("modalCloseBtn").addEventListener("click", () => document.getElementById("zoomModal").classList.remove("is-open"));
+    document.getElementById("zoomModal").addEventListener("click", (e) => { if (e.target.id === "zoomModal") e.currentTarget.classList.remove("is-open"); });
     init();
   </script>
 </body>
