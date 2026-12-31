@@ -6,7 +6,7 @@
   <title>smalloW COFFEE ROASTERS — Bean Card Archive</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
       --paper: #f7f6f2;
@@ -36,7 +36,7 @@
     }
 
     .container {
-      max-width: 1152px;
+      max-width: 1280px;
       margin: 0 auto;
       padding: 0 20px;
     }
@@ -66,6 +66,7 @@
 
     .controls {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
     }
 
@@ -138,22 +139,23 @@
       color: var(--muted);
     }
 
+    /* 가로형(709x472 ≈ 3:2) 카드 비율에 맞춘 그리드 */
     .card-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(1, minmax(0, 1fr));
       gap: 18px;
     }
 
     @media (min-width: 640px) {
-      .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+      .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
     }
 
     @media (min-width: 1024px) {
-      .card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+      .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
     }
 
     .card-scene {
-      aspect-ratio: 3 / 4;
+      aspect-ratio: 3 / 2;
       perspective: 1400px;
       cursor: pointer;
       outline: none;
@@ -164,7 +166,7 @@
       width: 100%;
       height: 100%;
       transform-style: preserve-3d;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .card-scene.is-flipped .card-inner {
@@ -188,8 +190,28 @@
     .card-face img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      background: #ffffff;
       display: block;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .zoom-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-size: 11px;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 0;
     }
 
     .fallback-box {
@@ -207,224 +229,10 @@
     .fallback-code { font-size: 11px; letter-spacing: 0.18em; color: #888888; }
     .fallback-label { font-size: 14px; color: #222222; margin-top: 6px; }
     .fallback-sub { font-size: 11px; color: #777777; margin-top: 4px; }
-  </style>
-</head>
-<body>
-  <header class="topbar">
-    <div class="container">
-      <div class="topbar-head">
-        <div>
-          <h1 class="brand-title">smallo<span style="font-weight:700;">W</span> COFFEE ROASTERS</h1>
-          <p class="brand-sub">Bean Card Archive · cards/YYYY-MM/NNN_front.webp</p>
-        </div>
-        <div class="controls">
-          <button id="flipAllBtn" class="pill-btn" type="button">모두 뒷면 보기</button>
-          <button id="sortBtn" class="pill-btn" type="button">최신순 ↓</button>
-        </div>
-      </div>
 
-      <div class="search-wrap">
-        <input
-          id="searchInput"
-          class="search-input"
-          type="search"
-          placeholder="번호(001), 월(2026-12) 검색..."
-        />
-        <div id="monthBar" class="month-bar"></div>
-      </div>
-    </div>
-  </header>
-
-  <main id="archiveRoot" class="container archive-main"></main>
-
-  <script>
-    function makeMonthBeans(month, count) {
-      return Array.from({ length: count }, (_, i) => {
-        const code = String(i + 1).padStart(3, "0");
-        return { code, month };
-      });
-    }
-
-    // 실제 올린 월과 개수에 맞게 숫자만 수정하세요.
-    const BEANS = [
-      ...makeMonthBeans("2026-12", 20)
-    ];
-
-    const state = {
-      selectedMonth: "ALL",
-      sortDesc: true,
-      flipAllBack: false,
-      flippedIds: new Set(),
-      query: ""
-    };
-
-    function buildCardPaths(bean) {
-      const code = String(bean.code).padStart(3, "0");
-      const month = bean.month;
-      return {
-        id: `${month}-${code}`,
-        code,
-        frontSrc: encodeURI(`./cards/${month}/${code}_front.webp`),
-        backSrc: encodeURI(`./cards/${month}/${code}_back.webp`)
-      };
-    }
-
-    function formatMonthLabel(ym) {
-      const [y, m] = ym.split("-");
-      return `${y}년 ${Number(m)}월`;
-    }
-
-    function handleImgError(img, label, code) {
-      if (img.dataset.fallbackApplied) return;
-      img.dataset.fallbackApplied = "1";
-      img.style.display = "none";
-      const box = document.createElement("div");
-      box.className = "fallback-box";
-      box.innerHTML = `
-        <span class="fallback-code">#${code}</span>
-        <span class="fallback-label">${label}</span>
-        <span class="fallback-sub">WEBP 없음</span>
-      `;
-      img.parentElement.appendChild(box);
-    }
-
-    function renderCard(bean) {
-      const meta = buildCardPaths(bean);
-      const isFlipped = state.flipAllBack ? !state.flippedIds.has(meta.id) : state.flippedIds.has(meta.id);
-
-      return `
-        <article
-          class="card-scene ${isFlipped ? "is-flipped" : ""}"
-          data-id="${meta.id}"
-          role="button"
-          tabindex="0"
-          aria-label="${meta.code} 카드 뒤집기"
-        >
-          <div class="card-inner">
-            <div class="card-face">
-              <img
-                src="${meta.frontSrc}"
-                alt="${meta.code} 앞면"
-                loading="lazy"
-                onerror="handleImgError(this, '앞면', '${meta.code}')"
-              />
-            </div>
-            <div class="card-face card-face-back">
-              <img
-                src="${meta.backSrc}"
-                alt="${meta.code} 뒷면"
-                loading="lazy"
-                onerror="handleImgError(this, '뒷면', '${meta.code}')"
-              />
-            </div>
-          </div>
-        </article>
-      `;
-    }
-
-    function getFilteredBeans() {
-      const q = state.query.trim().toLowerCase();
-      return BEANS
-        .map((b) => ({ ...b, _meta: buildCardPaths(b) }))
-        .filter((b) => {
-          if (state.selectedMonth !== "ALL" && b.month !== state.selectedMonth) return false;
-          if (!q) return true;
-          return `${b.month}-${b._meta.code}`.toLowerCase().includes(q);
-        })
-        .sort((a, b) => {
-          const keyA = `${a.month}-${a._meta.code}`;
-          const keyB = `${b.month}-${b._meta.code}`;
-          return state.sortDesc ? keyB.localeCompare(keyA) : keyA.localeCompare(keyB);
-        });
-    }
-
-    function renderMonthBar() {
-      const months = [...new Set(BEANS.map((b) => b.month))].sort((a, b) =>
-        state.sortDesc ? b.localeCompare(a) : a.localeCompare(b)
-      );
-      const bar = document.getElementById("monthBar");
-      const allBtn = `<button type="button" data-month="ALL" class="pill-btn ${state.selectedMonth === "ALL" ? "is-active" : ""}">전체</button>`;
-      const monthBtns = months.map((m) =>
-        `<button type="button" data-month="${m}" class="pill-btn ${state.selectedMonth === m ? "is-active" : ""}">${formatMonthLabel(m)}</button>`
-      ).join("");
-      bar.innerHTML = allBtn + monthBtns;
-
-      bar.querySelectorAll("button").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.selectedMonth = btn.dataset.month;
-          render();
-        });
-      });
-    }
-
-    function renderArchive() {
-      const root = document.getElementById("archiveRoot");
-      const filtered = getFilteredBeans();
-
-      if (!filtered.length) {
-        root.innerHTML = `<p style="font-size:14px;color:#666666;padding:48px 0;text-align:center;">조건에 맞는 원두 카드가 없습니다.</p>`;
-        return;
-      }
-
-      const groups = new Map();
-      for (const bean of filtered) {
-        if (!groups.has(bean.month)) groups.set(bean.month, []);
-        groups.get(bean.month).push(bean);
-      }
-
-      root.innerHTML = [...groups.entries()].map(([month, items]) => `
-        <section>
-          <div class="month-head">
-            <h2 class="month-title">${formatMonthLabel(month)}</h2>
-            <span class="month-count">${items.length}종</span>
-          </div>
-          <div class="card-grid">
-            ${items.map(renderCard).join("")}
-          </div>
-        </section>
-      `).join("");
-
-      root.querySelectorAll(".card-scene").forEach((el) => {
-        const toggle = () => {
-          const id = el.dataset.id;
-          if (state.flippedIds.has(id)) state.flippedIds.delete(id);
-          else state.flippedIds.add(id);
-          renderArchive();
-        };
-        el.addEventListener("click", toggle);
-        el.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            toggle();
-          }
-        });
-      });
-    }
-
-    function render() {
-      document.getElementById("flipAllBtn").textContent = state.flipAllBack ? "모두 앞면 보기" : "모두 뒷면 보기";
-      document.getElementById("sortBtn").textContent = state.sortDesc ? "최신순 ↓" : "오래된순 ↑";
-      renderMonthBar();
-      renderArchive();
-    }
-
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      state.query = e.target.value;
-      renderArchive();
-    });
-
-    document.getElementById("flipAllBtn").addEventListener("click", () => {
-      state.flipAllBack = !state.flipAllBack;
-      state.flippedIds.clear();
-      render();
-    });
-
-    document.getElementById("sortBtn").addEventListener("click", () => {
-      state.sortDesc = !state.sortDesc;
-      render();
-    });
-
-    render();
-  </script>
-</body>
-</html>
+    /* 확대 보기 모달 */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 15,
