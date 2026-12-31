@@ -298,6 +298,49 @@
       }));
     }
 
+    const spinTimers = new Map();
+
+function attachCardInteractions(root) {
+  root.querySelectorAll(".card-scene").forEach((el) => {
+    const handleTap = () => {
+      const id = el.dataset.id;
+      const currentlyFlipped = el.classList.contains("is-flipped");
+
+      // 이미 뒷면이 보이는 상태라면: 스핀 애니메이션 재생 후 앞면으로 복귀(또는 유지)
+      if (currentlyFlipped && !el.dataset.backSpinDone) {
+        el.dataset.backSpinDone = "1";
+        el.classList.remove("is-spinning");
+        void el.offsetWidth; // 애니메이션 재시작
+        el.classList.add("is-spinning");
+
+        clearTimeout(spinTimers.get(id));
+        const timer = setTimeout(() => {
+          el.classList.remove("is-spinning");
+          // 스핀 끝난 뒤 바로 앞면으로 돌리고 싶으면 아래 2줄 활성화:
+          // state.flippedIds.delete(id);
+          // renderArchive();
+        }, 780);
+        spinTimers.set(id, timer);
+        return;
+      }
+
+      // 앞면 -> 뒷면 전환 (또는 스핀 후 다음 탭에서 앞면으로)
+      delete el.dataset.backSpinDone;
+      el.classList.remove("is-spinning");
+      if (state.flippedIds.has(id)) state.flippedIds.delete(id);
+      else state.flippedIds.add(id);
+      renderArchive();
+    };
+
+    el.addEventListener("click", handleTap);
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        handleTap();
+      }
+    });
+  });
+}
     function render() {
       document.getElementById("flipAllBtn").textContent = state.flipAllBack ? "모두 앞면 보기" : "모두 뒷면 보기";
       document.getElementById("sortBtn").textContent = state.sortDesc ? "최신순 ↓" : "오래된순 ↑";
