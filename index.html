@@ -163,7 +163,7 @@
             type="button"
             class="px-3 py-1.5 text-xs border border-[#222222]/30 text-[#444444] hover:border-[#222222] hover:text-[#222222] bg-white transition-colors"
           >
-            사용법 (PNG 연결 가이드)
+            사용법 (webp 연결 가이드)
           </button>
         </div>
       </div>
@@ -223,7 +223,7 @@
     <!-- Helper note -->
     <div class="flex items-center justify-between mb-6 text-[11px] sm:text-xs text-[#777777]">
       <span>카드를 클릭하거나 탭하면 앞·뒷면이 3D로 회전합니다.</span>
-      <span class="hidden sm:inline">Monthly Archive · Ready for 700+ PNG pairs</span>
+      <span class="hidden sm:inline">Monthly Archive · Ready for 700+ webp pairs</span>
     </div>
 
     <!-- Monthly Grouped Archive Container -->
@@ -252,7 +252,7 @@
     </div>
   </footer>
 
-  <!-- PNG Connection Guide Modal -->
+  <!-- webp Connection Guide Modal -->
   <div id="guideModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
     <div class="bg-white border border-[#222222] w-full max-w-lg p-6 sm:p-8 shadow-2xl relative">
       <button
@@ -262,15 +262,15 @@
         class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center text-[#666666] hover:text-[#222222] text-xl"
       >×</button>
 
-      <h2 class="text-base sm:text-lg font-medium tracking-tight mb-1">PNG 이미지 연결 가이드 (700종 확장)</h2>
-      <p class="text-xs text-[#666666] mb-5">현재 화면은 업로드하신 카드 레이아웃을 코드로 구현한 샘플입니다. 기존 700종 PNG 파일(앞·뒷면 1,400장)을 그대로 연결해 쓰실 수 있습니다.</p>
+      <h2 class="text-base sm:text-lg font-medium tracking-tight mb-1">webp 이미지 연결 가이드 (700종 확장)</h2>
+      <p class="text-xs text-[#666666] mb-5">현재 화면은 업로드하신 카드 레이아웃을 코드로 구현한 샘플입니다. 기존 700종 webp 파일(앞·뒷면 1,400장)을 그대로 연결해 쓰실 수 있습니다.</p>
 
       <div class="space-y-4 text-xs leading-relaxed text-[#333333]">
         <div class="p-3 bg-[#FAFAFA] border border-[#222222]/15">
           <p class="font-medium mb-1">1. 파일명 규칙 맞추기</p>
-          <p class="text-[#555555]">앞면과 뒷면 PNG 파일명을 일관되게 정리해 <code class="px-1 bg-white border border-[#DDD]">cards/</code> 폴더에 넣습니다.</p>
-          <pre class="mt-2 p-2 bg-white border border-[#DDD] text-[11px] overflow-x-auto">cards/001_front.png  (앞면 - 한글/일러스트)
-cards/001_back.png   (뒷면 - 영문/상세 스펙)</pre>
+          <p class="text-[#555555]">앞면과 뒷면 webp 파일명을 일관되게 정리해 <code class="px-1 bg-white border border-[#DDD]">cards/</code> 폴더에 넣습니다.</p>
+          <pre class="mt-2 p-2 bg-white border border-[#DDD] text-[11px] overflow-x-auto">cards/001_front.webp  (앞면 - 한글/일러스트)
+cards/001_back.webp   (뒷면 - 영문/상세 스펙)</pre>
         </div>
 
         <div class="p-3 bg-[#FAFAFA] border border-[#222222]/15">
@@ -279,8 +279,8 @@ cards/001_back.png   (뒷면 - 영문/상세 스펙)</pre>
           <pre class="mt-2 p-2 bg-white border border-[#DDD] text-[11px] overflow-x-auto">{
   month: "2024-01",
   titleKo: "콜롬비아 핀카 리오 네그로",
-  frontImage: "cards/001_front.png",
-  backImage: "cards/001_back.png",
+  frontImage: "cards/001_front.webp",
+  backImage: "cards/001_back.webp",
   tags: ["Geisha", "Colombia", "Delicate"]
 }</pre>
         </div>
@@ -303,7 +303,7 @@ cards/001_back.png   (뒷면 - 영문/상세 스펙)</pre>
         origin: "Colombia",
         tags: ["Geisha", "Colombia", "Funky", "Delicate"],
         auraColors: ["#9AD18B", "#FF9A9A", "#FFE066", "#8B6F61"],
-        // Optional PNG override paths (leave empty to render the built-in crisp card design)
+        // Optional webp override paths (leave empty to render the built-in crisp card design)
         frontImage: "",
         backImage: "",
         illustration: `
@@ -727,7 +727,7 @@ cards/001_back.png   (뒷면 - 영문/상세 스펙)</pre>
       const frontSrc = bean.frontImage || bean.frontImg || "";
       const backSrc = bean.backImage || bean.backImg || "";
 
-      // If custom PNG paths are supplied, render crisp full-bleed images
+      // If custom webp paths are supplied, render crisp full-bleed images
       const frontContent = frontSrc
         ? `<img src="${frontSrc}" alt="${bean.titleKo} 앞면" class="w-full h-full object-cover" />`
         : `
